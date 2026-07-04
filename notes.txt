@@ -82,3 +82,6 @@ trim claude.md to not over convolute the file.
 
 ----------------------------------------------------------------------------------------------
 
+add tests in the same folder as the components. creating separate __tests__ folder to have tests in.
+
+--------------------------------------------------------------------------------------------------

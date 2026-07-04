@@ -111,3 +111,9 @@ Create a seeding script under `prisma/seed.ts` that erases and fills 10k entries
 Use the enums mentioned to ingest employee details
 
 ------------------------------------------------------------------------------------------------------------
+
+
+Add component testing using jest.
+mock the api calls, and verify the list, pagination, filters and groupby all work as expected.
+
+--------------------------------------------------------------------------------------------------------------
