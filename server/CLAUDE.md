@@ -5,7 +5,7 @@ in place, no business entities/logic yet.
 
 **Stack:** Node 24 (ESM) · TypeScript (strict) · Fastify 5 · OpenAPI via
 `fastify-openapi-glue` · Swagger UI · `@fastify/autoload` · Prisma 6 + SQLite ·
-dotenv · Jest (ts-jest, ESM).
+dotenv · Jest (ts-jest, ESM) · ESLint 9 (flat config, typescript-eslint).
 
 ## Architecture (MVC + OOP, spec-first)
 
@@ -64,8 +64,12 @@ so a missing or mistyped operation won't compile. `postinstall` runs
 
 ## Scripts
 
-`dev` (watch) · `build` · `start` · `typecheck` · `test` · `generate:client` ·
-`prisma:generate` · `prisma:push`
+`dev` (watch) · `build` · `start` · `typecheck` · `lint` / `lint:fix` · `test` ·
+`generate:client` · `prisma:generate` · `prisma:push`
+
+Lint config lives in `eslint.config.js` (flat config, ESM). It covers `src/` and
+`test/` (Jest globals), and ignores `dist/`, `node_modules/`, and the generated
+`src/generated/` output.
 
 ## Env (`.env`, see `.env.example`)
 

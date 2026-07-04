@@ -5,7 +5,8 @@ stub Salaries and Insights sections. (The brief said "Clau.md" — this is it.)
 
 **Stack:** Node 24 · Vite + React 19 + TypeScript (strict) · Radix Primitives ·
 Tailwind v3 (custom palette) · react-router v7 · Recharts · AG Grid ·
-Jest + React Testing Library · `openapi-fetch`.
+Jest + React Testing Library · ESLint 9 (flat config, React Hooks) ·
+`openapi-fetch`.
 
 ## Where things go (`src/`)
 
@@ -38,10 +39,15 @@ Add a route: create `routes/<Name>/`, export a page, register it in
   `npm run generate:api` when the server spec changes. `ApiStatus.tsx` shows the
   wiring live on the landing page.
 
+- **Lint** is ESLint 9 flat config (`eslint.config.js`, ESM): typescript-eslint
+  + `eslint-plugin-react-hooks` + `eslint-plugin-react-refresh`. Covers
+  `src/**/*.{ts,tsx}`; ignores `dist/`, `node_modules/`, and the generated
+  `src/api/schema.ts`. Run `npm run lint` (or `lint:fix`).
+
 ## Scripts
 
 `dev` (port 3001) · `build` (tsc -b + vite build → `dist/`) · `preview` ·
-`test` · `typecheck` · `generate:api`
+`test` · `typecheck` · `lint` / `lint:fix` · `generate:api`
 
 ## First run
 

@@ -42,6 +42,7 @@ incubyte-assesment/
 | Data | Prisma 6 + SQLite | Recharts + AG Grid |
 | Styling | — | Tailwind v3 + Radix Primitives |
 | Tests | Jest (ts-jest, ESM) | Jest (babel-jest) + React Testing Library |
+| Lint | ESLint 9 + typescript-eslint | ESLint 9 + typescript-eslint + React Hooks |
 
 ## Prerequisites
 
@@ -107,6 +108,7 @@ Change an endpoint by editing the OpenAPI spec, then regenerate types:
 | `npm run build` / `npm start` | Compile to `dist/` / run compiled |
 | `npm test` | Jest |
 | `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` / `lint:fix` | ESLint (flat config) |
 | `npm run generate:client` | Regenerate OpenAPI types |
 | `npm run prisma:generate` / `prisma:push` | Prisma client / push schema to SQLite |
 
@@ -119,6 +121,7 @@ Change an endpoint by editing the OpenAPI spec, then regenerate types:
 | `npm run preview` | Serve the production build |
 | `npm test` | Jest |
 | `npm run typecheck` | `tsc -b` |
+| `npm run lint` / `lint:fix` | ESLint (flat config, React Hooks rules) |
 | `npm run generate:api` | Regenerate the typed API client from the server spec |
 
 ## Notable engineering decisions

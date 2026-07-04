@@ -32,5 +32,9 @@ In the service, the types should automatically load for handlers based on the re
 
 -----------------------------------------------------------------------------------------------------------
 
+Add lint check for both server and client
+
+----------------------------------------------------------------------------------------------------
+
 
 
