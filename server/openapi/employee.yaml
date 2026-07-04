@@ -1,0 +1,338 @@
+# Employee entity — path items + schemas.
+#
+# Referenced from openapi.yaml (the root document). Path items are grouped under
+# descriptive keys (rather than a nested `paths` map) so the root can $ref them
+# without JSON-pointer path escaping. Internal references stay within this file
+# as `#/schemas/...`; the shared `Error` lives in common.yaml.
+
+# --- Path items -------------------------------------------------------------
+
+collection: # /employee
+  post:
+    operationId: createEmployee
+    tags:
+      - employees
+    summary: Create an employee
+    description: Creates a new employee. The server generates the `userId`.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/schemas/EmployeeWithoutId"
+    responses:
+      "201":
+        description: Employee created
+        content:
+          application/json:
+            schema:
+              $ref: "#/schemas/Employee"
+      "400":
+        description: Invalid request body
+        content:
+          application/json:
+            schema:
+              $ref: "./common.yaml#/schemas/Error"
+  put:
+    operationId: updateEmployee
+    tags:
+      - employees
+    summary: Update an employee
+    description: Replaces an existing employee, identified by `userId` in the body.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/schemas/Employee"
+    responses:
+      "200":
+        description: Employee updated
+        content:
+          application/json:
+            schema:
+              $ref: "#/schemas/Employee"
+      "400":
+        description: Invalid request body
+        content:
+          application/json:
+            schema:
+              $ref: "./common.yaml#/schemas/Error"
+      "404":
+        description: Employee not found
+        content:
+          application/json:
+            schema:
+              $ref: "./common.yaml#/schemas/Error"
+
+item: # /employee/{id}
+  delete:
+    operationId: deleteEmployee
+    tags:
+      - employees
+    summary: Delete an employee
+    description: Deletes the employee with the given `userId`.
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: The employee's `userId`.
+        schema:
+          type: string
+    responses:
+      "204":
+        description: Employee deleted
+      "404":
+        description: Employee not found
+        content:
+          application/json:
+            schema:
+              $ref: "./common.yaml#/schemas/Error"
+
+list: # /employee/list
+  get:
+    operationId: listEmployees
+    tags:
+      - employees
+    summary: List employees
+    description: >-
+      Returns a page of employees, optionally filtered by a free-text search
+      (matches first name, last name or job title), department and country.
+    parameters:
+      - name: page
+        in: query
+        required: false
+        description: 1-based page number. Defaults to 1.
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: pageSize
+        in: query
+        required: false
+        description: Number of items per page. Defaults to 20.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: search
+        in: query
+        required: false
+        description: Free-text term matched against first name, last name and job title.
+        schema:
+          type: string
+      - name: department
+        in: query
+        required: false
+        schema:
+          $ref: "#/schemas/Department"
+      - name: country
+        in: query
+        required: false
+        schema:
+          $ref: "#/schemas/Country"
+    responses:
+      "200":
+        description: A page of employees
+        content:
+          application/json:
+            schema:
+              $ref: "#/schemas/EmployeeList"
+
+analytics: # /employee/analytics
+  get:
+    operationId: getEmployeeAnalytics
+    tags:
+      - employees
+    summary: Salary analytics grouped by country or department
+    description: >-
+      Aggregates salary statistics (average, min, max, total) for each distinct
+      value of the grouping key, optionally narrowed by department and country
+      filters.
+    parameters:
+      - name: groupKey
+        in: query
+        required: true
+        description: The dimension to group by.
+        schema:
+          $ref: "#/schemas/GroupKey"
+      - name: department
+        in: query
+        required: false
+        schema:
+          $ref: "#/schemas/Department"
+      - name: country
+        in: query
+        required: false
+        schema:
+          $ref: "#/schemas/Country"
+    responses:
+      "200":
+        description: One analytics group per distinct value of the grouping key
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/schemas/Group"
+
+# --- Schemas ----------------------------------------------------------------
+
+schemas:
+  Department:
+    type: string
+    description: The department an employee belongs to.
+    enum:
+      - finance
+      - engineering
+      - hr
+      - it
+      - marketing
+      - sales
+
+  Country:
+    type: string
+    description: The country an employee is based in.
+    enum:
+      - india
+      - us
+      - canada
+      - singapore
+      - australia
+
+  GroupKey:
+    type: string
+    description: The dimension analytics can be grouped by.
+    enum:
+      - country
+      - department
+
+  EmployeeWithoutId:
+    type: object
+    description: The mutable fields of an employee (no server-generated id).
+    required:
+      - first_name
+      - last_name
+      - department
+      - country
+      - salary
+      - job_title
+    properties:
+      first_name:
+        type: string
+        minLength: 1
+        maxLength: 255
+        example: Ada
+      last_name:
+        type: string
+        minLength: 1
+        maxLength: 255
+        example: Lovelace
+      department:
+        $ref: "#/schemas/Department"
+      country:
+        $ref: "#/schemas/Country"
+      salary:
+        type: number
+        format: double
+        minimum: 0
+        example: 120000
+      job_title:
+        type: string
+        minLength: 1
+        maxLength: 255
+        example: Staff Engineer
+
+  Employee:
+    type: object
+    description: A full employee record, including the server-generated `userId`.
+    required:
+      - userId
+      - first_name
+      - last_name
+      - department
+      - country
+      - salary
+      - job_title
+    properties:
+      userId:
+        type: string
+        example: clx0a1b2c3d4e5f6g7h8i9j0k
+      first_name:
+        type: string
+        minLength: 1
+        maxLength: 255
+        example: Ada
+      last_name:
+        type: string
+        minLength: 1
+        maxLength: 255
+        example: Lovelace
+      department:
+        $ref: "#/schemas/Department"
+      country:
+        $ref: "#/schemas/Country"
+      salary:
+        type: number
+        format: double
+        minimum: 0
+        example: 120000
+      job_title:
+        type: string
+        minLength: 1
+        maxLength: 255
+        example: Staff Engineer
+
+  EmployeeList:
+    type: object
+    description: A single page of employees.
+    required:
+      - page
+      - pageSize
+      - items
+    properties:
+      page:
+        type: integer
+        example: 1
+      pageSize:
+        type: integer
+        example: 20
+      items:
+        type: array
+        items:
+          $ref: "#/schemas/Employee"
+
+  Group:
+    type: object
+    description: Aggregated salary statistics for one value of the grouping key.
+    required:
+      - groupKey
+      - group
+      - avgSalary
+      - minSalary
+      - maxSalary
+      - totalSalary
+    properties:
+      groupKey:
+        $ref: "#/schemas/GroupKey"
+      group:
+        type: string
+        description: The concrete value of the grouping key (e.g. "india", "engineering").
+        example: engineering
+      avgSalary:
+        type: number
+        format: double
+        example: 110000
+      minSalary:
+        type: number
+        format: double
+        example: 80000
+      maxSalary:
+        type: number
+        format: double
+        example: 150000
+      totalSalary:
+        type: number
+        format: double
+        example: 330000

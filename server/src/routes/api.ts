@@ -1,12 +1,8 @@
 import openapiGlue from 'fastify-openapi-glue';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
 
 import { ApiService } from '../api/ApiService.js';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const SPEC_PATH = join(__dirname, '..', '..', 'openapi', 'openapi.yaml');
+import { loadSpec } from '../openapi/spec.js';
 
 /**
  * Autoloaded route module.
@@ -19,12 +15,15 @@ const SPEC_PATH = join(__dirname, '..', '..', 'openapi', 'openapi.yaml');
  *
  * Additional hand-written route files can live alongside this one in
  * `src/routes/` and will be picked up automatically by @fastify/autoload.
+ *
+ * The spec is authored across per-entity files, so it's bundled into a single
+ * document (`loadSpec`) before being handed to openapi-glue.
  */
 export default async function apiRoutes(fastify: FastifyInstance): Promise<void> {
   const serviceHandlers = new ApiService(fastify.prisma);
 
   await fastify.register(openapiGlue, {
-    specification: SPEC_PATH,
+    specification: await loadSpec(),
     serviceHandlers,
   });
 }

@@ -3,6 +3,9 @@ import type { PrismaClient } from '@prisma/client';
 import { HealthRepository } from '../repositories/HealthRepository.js';
 import { HealthService } from '../services/HealthService.js';
 import { HealthController } from '../controllers/HealthController.js';
+import { EmployeeRepository } from '../repositories/EmployeeRepository.js';
+import { EmployeeService } from '../services/EmployeeService.js';
+import { EmployeeController } from '../controllers/EmployeeController.js';
 import type { Handler, ServiceHandlers } from './types.js';
 
 /**
@@ -22,12 +25,28 @@ import type { Handler, ServiceHandlers } from './types.js';
 export class ApiService implements ServiceHandlers {
   getHealth: Handler<'getHealth'>;
 
+  createEmployee: Handler<'createEmployee'>;
+  updateEmployee: Handler<'updateEmployee'>;
+  deleteEmployee: Handler<'deleteEmployee'>;
+  listEmployees: Handler<'listEmployees'>;
+  getEmployeeAnalytics: Handler<'getEmployeeAnalytics'>;
+
   constructor(prisma: PrismaClient) {
     // --- Health feature wiring (DI) ---
     const healthRepository = new HealthRepository(prisma);
     const healthService = new HealthService(healthRepository);
     const healthController = new HealthController(healthService);
     this.getHealth = healthController.getHealth;
+
+    // --- Employee feature wiring (DI) ---
+    const employeeRepository = new EmployeeRepository(prisma);
+    const employeeService = new EmployeeService(employeeRepository);
+    const employeeController = new EmployeeController(employeeService);
+    this.createEmployee = employeeController.createEmployee;
+    this.updateEmployee = employeeController.updateEmployee;
+    this.deleteEmployee = employeeController.deleteEmployee;
+    this.listEmployees = employeeController.listEmployees;
+    this.getEmployeeAnalytics = employeeController.getEmployeeAnalytics;
 
     // Future features get wired here the same way.
   }

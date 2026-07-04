@@ -1,0 +1,78 @@
+made some typescript and build changes as the boiler plate was being created
+- added lint checks
+- moved away from create react app to vite build tool
+- add types automatically once the schema is compliled from openapi spec
+- keeping the healthchecks just as it may serve some purpose if we want to deploy.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+Create employee table
+1. Employees:
+ - userId 
+ - first_name
+ - last_name
+ - department
+ - country
+ - salary
+ - job_title
+
+
+The reason for not having separate department, country is to reduce the complexity.
+to simplify we'll use enums instead for now. it keeps queries simple not needing to have to join tables adding performance overhead for simple task.
+
+
+Add the below endpoints:
+1. Create Employee:
+   Method: POST
+   Url: /employee
+   Body: {EmployeeWithoutId}
+   return: Employee
+
+2. Update Employee:
+    Method: PUT
+    Url: /employee
+    Body: Employee
+    return: Employee
+
+3. Delete Employee:
+    Method: DELETE
+    Url: /employee/:id
+    Returns: 204
+
+keeping the get list simple for now by passing to query params
+we can have complex filtering by adding different types of text, number, date and other types of filtering and call POST endpoint
+
+4. Get list of employees:
+  Method: GET
+  Url: /employee/list?page={pageno}&pageSize={pageSize}&search={searchTerm}&department={dep}&country={country}
+  returns: {
+    page: number,
+    pageSize: number,
+    items: Employee[]
+  }
+
+
+we can have different filters/groupby here as well
+
+5. Get analytics:
+    Method: GET
+    Url: /employee/analytics?groupKey={group}?department={department}&country={country}
+    returns: Groups[]
+
+    Group: {
+        groupKey: "country" | "department"
+        group: string,
+        avgSalary: number,
+        minSalary: number,
+        maxSalary: number,
+        totalSalary: number
+    }
+
+----------------------------------------------------------------
+
+all the openapi specs being added into one file. moving it into separate independent files.
+
+
+there was only once test file created.
+separating out integration and unit tests.
+
+------------------------------------------------------------------------------------------

@@ -12,3 +12,4 @@ Out of scope:
 - Rate limiting, XSRF, XSS and other safety mechanisms.
 - Will ignore lazyloading, skeleton loading, and other performance optimizations for now. Will focus on functionality first.
 - No Responsive design, accessibility, or mobile support for now. Will focus on desktop first.
+- To simplify the currency, we will assume all salaries are in USD for now.

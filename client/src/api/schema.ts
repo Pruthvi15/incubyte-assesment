@@ -4,6 +4,90 @@
  */
 
 export interface paths {
+    "/employee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Update an employee
+         * @description Replaces an existing employee, identified by `userId` in the body.
+         */
+        put: operations["updateEmployee"];
+        /**
+         * Create an employee
+         * @description Creates a new employee. The server generates the `userId`.
+         */
+        post: operations["createEmployee"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/employee/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete an employee
+         * @description Deletes the employee with the given `userId`.
+         */
+        delete: operations["deleteEmployee"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/employee/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List employees
+         * @description Returns a page of employees, optionally filtered by a free-text search (matches first name, last name or job title), department and country.
+         */
+        get: operations["listEmployees"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/employee/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Salary analytics grouped by country or department
+         * @description Aggregates salary statistics (average, min, max, total) for each distinct value of the grouping key, optionally narrowed by department and country filters.
+         */
+        get: operations["getEmployeeAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -28,6 +112,100 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description The department an employee belongs to.
+         * @enum {string}
+         */
+        Department: "finance" | "engineering" | "hr" | "it" | "marketing" | "sales";
+        /**
+         * @description The country an employee is based in.
+         * @enum {string}
+         */
+        Country: "india" | "us" | "canada" | "singapore" | "australia";
+        /**
+         * @description The dimension analytics can be grouped by.
+         * @enum {string}
+         */
+        GroupKey: "country" | "department";
+        /** @description The mutable fields of an employee (no server-generated id). */
+        EmployeeWithoutId: {
+            /** @example Ada */
+            first_name: string;
+            /** @example Lovelace */
+            last_name: string;
+            department: components["schemas"]["Department"];
+            country: components["schemas"]["Country"];
+            /**
+             * Format: double
+             * @example 120000
+             */
+            salary: number;
+            /** @example Staff Engineer */
+            job_title: string;
+        };
+        /** @description A full employee record, including the server-generated `userId`. */
+        Employee: {
+            /** @example clx0a1b2c3d4e5f6g7h8i9j0k */
+            userId: string;
+            /** @example Ada */
+            first_name: string;
+            /** @example Lovelace */
+            last_name: string;
+            department: components["schemas"]["Department"];
+            country: components["schemas"]["Country"];
+            /**
+             * Format: double
+             * @example 120000
+             */
+            salary: number;
+            /** @example Staff Engineer */
+            job_title: string;
+        };
+        /** @description A single page of employees. */
+        EmployeeList: {
+            /** @example 1 */
+            page: number;
+            /** @example 20 */
+            pageSize: number;
+            items: components["schemas"]["Employee"][];
+        };
+        /** @description Aggregated salary statistics for one value of the grouping key. */
+        Group: {
+            groupKey: components["schemas"]["GroupKey"];
+            /**
+             * @description The concrete value of the grouping key (e.g. "india", "engineering").
+             * @example engineering
+             */
+            group: string;
+            /**
+             * Format: double
+             * @example 110000
+             */
+            avgSalary: number;
+            /**
+             * Format: double
+             * @example 80000
+             */
+            minSalary: number;
+            /**
+             * Format: double
+             * @example 150000
+             */
+            maxSalary: number;
+            /**
+             * Format: double
+             * @example 330000
+             */
+            totalSalary: number;
+        };
+        Error: {
+            /** @example 404 */
+            statusCode?: number;
+            /** @example Not Found */
+            error?: string;
+            /** @example Employee not found */
+            message: string;
+        };
         HealthResponse: {
             /** @example ok */
             status: string;
@@ -51,6 +229,165 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    updateEmployee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Employee"];
+            };
+        };
+        responses: {
+            /** @description Employee updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Employee"];
+                };
+            };
+            /** @description Invalid request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Employee not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createEmployee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmployeeWithoutId"];
+            };
+        };
+        responses: {
+            /** @description Employee created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Employee"];
+                };
+            };
+            /** @description Invalid request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    deleteEmployee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The employee's `userId`. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Employee deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Employee not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listEmployees: {
+        parameters: {
+            query?: {
+                /** @description 1-based page number. Defaults to 1. */
+                page?: number;
+                /** @description Number of items per page. Defaults to 20. */
+                pageSize?: number;
+                /** @description Free-text term matched against first name, last name and job title. */
+                search?: string;
+                department?: components["schemas"]["Department"];
+                country?: components["schemas"]["Country"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of employees */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeList"];
+                };
+            };
+        };
+    };
+    getEmployeeAnalytics: {
+        parameters: {
+            query: {
+                /** @description The dimension to group by. */
+                groupKey: components["schemas"]["GroupKey"];
+                department?: components["schemas"]["Department"];
+                country?: components["schemas"]["Country"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One analytics group per distinct value of the grouping key */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"][];
+                };
+            };
+        };
+    };
     getHealth: {
         parameters: {
             query?: never;

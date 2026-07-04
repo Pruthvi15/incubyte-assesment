@@ -3,9 +3,9 @@ info:
   title: Employee Management System API
   description: >-
     HTTP API for the Employee Management System (salary details + help center).
-    This is boilerplate — only a health endpoint is defined for now. Business
-    endpoints (employees, salaries, insights) will be added later.
-  version: 0.1.0
+    Exposes a health probe plus employee CRUD, a paginated/filterable listing,
+    and salary analytics grouped by country or department.
+  version: 0.2.0
 
 servers:
   - url: /
@@ -14,40 +14,43 @@ servers:
 tags:
   - name: system
     description: Operational / health endpoints
+  - name: employees
+    description: Employee records — CRUD, listing and salary analytics
 
+# The spec is split by entity: paths and their schemas live in per-entity files
+# (employee.yaml, system.yaml) with shared schemas in common.yaml. This root
+# document wires them together via $ref. The runtime consumers (openapi-glue,
+# @fastify/swagger) don't resolve external file refs themselves, so the spec is
+# bundled into a single document in code — see src/openapi/spec.ts.
 paths:
+  /employee:
+    $ref: "./employee.yaml#/collection"
+  /employee/{id}:
+    $ref: "./employee.yaml#/item"
+  /employee/list:
+    $ref: "./employee.yaml#/list"
+  /employee/analytics:
+    $ref: "./employee.yaml#/analytics"
   /health:
-    get:
-      operationId: getHealth
-      tags:
-        - system
-      summary: Liveness/readiness probe
-      description: Returns the service status and a database connectivity check.
-      responses:
-        "200":
-          description: Service is healthy
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/HealthResponse"
+    $ref: "./system.yaml#/health"
 
 components:
   schemas:
+    Department:
+      $ref: "./employee.yaml#/schemas/Department"
+    Country:
+      $ref: "./employee.yaml#/schemas/Country"
+    GroupKey:
+      $ref: "./employee.yaml#/schemas/GroupKey"
+    EmployeeWithoutId:
+      $ref: "./employee.yaml#/schemas/EmployeeWithoutId"
+    Employee:
+      $ref: "./employee.yaml#/schemas/Employee"
+    EmployeeList:
+      $ref: "./employee.yaml#/schemas/EmployeeList"
+    Group:
+      $ref: "./employee.yaml#/schemas/Group"
+    Error:
+      $ref: "./common.yaml#/schemas/Error"
     HealthResponse:
-      type: object
-      required:
-        - status
-        - uptime
-        - database
-      properties:
-        status:
-          type: string
-          example: ok
-        uptime:
-          type: number
-          description: Process uptime in seconds
-          example: 12.34
-        database:
-          type: string
-          description: Result of the database connectivity check
-          example: connected
+      $ref: "./system.yaml#/schemas/HealthResponse"

@@ -36,5 +36,55 @@ Add lint check for both server and client
 
 ----------------------------------------------------------------------------------------------------
 
+Create employee table
+1. Employees:
+ - userId (pk)
+ - first_name varchar(255)
+ - last_name varchar(255)
+ - department varchar(255) // enum "finance" | "engineering" | "hr" | "it" | "marketing" | "sales"
+ - country varchar(255) // enum "india" | "us" | "canada" | "singapore" | "australia"
+ - salary double
+ - job_title varchar(255)
 
+Add the below endpoints:
+1. Create Employee:
+   Method: POST
+   Url: /employee
+   Body: {EmployeeWithoutId}
+   return: Employee
 
+2. Update Employee:
+    Method: PUT
+    Url: /employee
+    Body: Employee
+    return: Employee
+
+3. Delete Employee:
+    Method: DELETE
+    Url: /employee/:id
+    Returns: 204
+
+4. Get list of employees:
+  Method: GET
+  Url: /employee/list?page={pageno}&pageSize={pageSize}&search={searchTerm}&department={dep}&country={country}
+  returns: {
+    page: number,
+    pageSize: number,
+    items: Employee[]
+  }
+
+5. Get analytics:
+    Method: GET
+    Url: /employee/analytics?groupKey={group}?department={department}&country={country}
+    returns: Groups[]
+
+    Group: {
+        groupKey: "country" | "department" 
+        group: string,
+        avgSalary: number,
+        minSalary: number,
+        maxSalary: number,
+        totalSalary: number
+    }
+
+------------------------------------------------------------------------------------------------

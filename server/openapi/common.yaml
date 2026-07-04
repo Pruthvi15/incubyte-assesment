@@ -1,0 +1,17 @@
+# Shared schemas used across entities.
+
+schemas:
+  Error:
+    type: object
+    required:
+      - message
+    properties:
+      statusCode:
+        type: integer
+        example: 404
+      error:
+        type: string
+        example: Not Found
+      message:
+        type: string
+        example: Employee not found

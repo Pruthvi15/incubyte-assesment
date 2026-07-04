@@ -3,9 +3,10 @@
 A monorepo for an HR **Employee Management System** — store & manage salary
 details and (later) a help center. Built as an Incubyte assessment.
 
-> **Status: boilerplate.** The scaffolding, tooling, architecture and the
-> client ↔ server wiring are in place. Business entities and logic (employees,
-> salaries, insights queries) are intentionally **not** implemented yet.
+> **Status.** Scaffolding, tooling, architecture and the client ↔ server wiring
+> are in place. The **Employee** API — CRUD, paginated/filterable listing and
+> salary analytics — is implemented server-side (see
+> [`server/CLAUDE.md`](server/CLAUDE.md)). The client UI for these is still to come.
 
 ## What it does (scope)
 

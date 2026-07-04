@@ -1,0 +1,42 @@
+# System entity — operational / health path items + schemas.
+#
+# Referenced from openapi.yaml (the root document).
+
+# --- Path items -------------------------------------------------------------
+
+health: # /health
+  get:
+    operationId: getHealth
+    tags:
+      - system
+    summary: Liveness/readiness probe
+    description: Returns the service status and a database connectivity check.
+    responses:
+      "200":
+        description: Service is healthy
+        content:
+          application/json:
+            schema:
+              $ref: "#/schemas/HealthResponse"
+
+# --- Schemas ----------------------------------------------------------------
+
+schemas:
+  HealthResponse:
+    type: object
+    required:
+      - status
+      - uptime
+      - database
+    properties:
+      status:
+        type: string
+        example: ok
+      uptime:
+        type: number
+        description: Process uptime in seconds
+        example: 12.34
+      database:
+        type: string
+        description: Result of the database connectivity check
+        example: connected

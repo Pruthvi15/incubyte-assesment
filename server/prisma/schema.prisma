@@ -1,9 +1,4 @@
 // Prisma schema for the Employee Management System service.
-//
-// NOTE: This is boilerplate only — no business entities are defined yet.
-// Models (e.g. Employee, Salary) will be added in a later iteration.
-// The datasource + generator below are enough for `prisma generate` and to
-// wire the PrismaClient into Fastify.
 
 generator client {
   provider = "prisma-client-js"
@@ -15,11 +10,25 @@ datasource db {
 }
 
 // ---------------------------------------------------------------------------
-// Entities intentionally left out for the boilerplate.
-// Example placeholder (commented) of what will come later:
+// Employee
 //
-// model Employee {
-//   id        Int      @id @default(autoincrement())
-//   createdAt DateTime @default(now())
-// }
+// Field names mirror the API/JSON contract (see openapi/openapi.yaml) so the
+// repository can pass DTOs straight through with no field mapping.
+//
+// `department` and `country` are constrained to a fixed set of values. SQLite
+// (via Prisma) has no native enum type, so they are stored as strings and the
+// allowed values are enforced by the OpenAPI schema (request validation) and
+// the shared TS unions in src/domain/employee.ts.
 // ---------------------------------------------------------------------------
+model Employee {
+  userId     String @id @default(cuid())
+  first_name String
+  last_name  String
+  department String
+  country    String
+  salary     Float
+  job_title  String
+
+  @@index([department])
+  @@index([country])
+}
