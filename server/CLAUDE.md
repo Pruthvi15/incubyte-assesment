@@ -58,7 +58,7 @@ booted end-to-end via `app.inject`).
 
 `dev` (watch) · `build` · `start` · `typecheck` · `lint` / `lint:fix` · `test`
 (`test:unit` / `test:integration`) · `generate:client` · `prisma:generate` ·
-`prisma:push`
+`prisma:push` · `seed` (wipe + insert 10k employees; also `prisma db seed`)
 
 ## Env (`.env`, see `.env.example`)
 

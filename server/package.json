@@ -13,6 +13,7 @@
     "generate:client": "openapi-typescript openapi/openapi.yaml -o src/generated/api.ts",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
+    "seed": "tsx prisma/seed.ts",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
     "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand test/unit",
     "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand test/integration",
@@ -22,6 +23,9 @@
   "author": "",
   "license": "ISC",
   "type": "module",
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "dependencies": {
     "@fastify/autoload": "^6.3.1",
     "@fastify/cors": "^11.2.0",

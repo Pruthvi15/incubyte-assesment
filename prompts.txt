@@ -105,3 +105,9 @@ In the Insights page, do the following:
 - use ag grid's server side grouping functionality
 
 ---------------------------------------------------------------------------------------------------------
+
+
+Create a seeding script under `prisma/seed.ts` that erases and fills 10k entries in the database
+Use the enums mentioned to ingest employee details
+
+------------------------------------------------------------------------------------------------------------
