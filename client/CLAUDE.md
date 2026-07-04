@@ -5,8 +5,9 @@ React frontend for the Employee Management System: a landing page, the
 
 **Stack:** Node 24 · Vite + React 19 + TypeScript (strict) · Radix Primitives ·
 Tailwind v3 (custom palette) · react-router v7 · TanStack Query (server state) ·
-Zod (validation) · Recharts · AG Grid · Jest + React Testing Library ·
-ESLint 9 (flat config, React Hooks) · `openapi-fetch`.
+Zod (validation) · Recharts · AG Grid Enterprise (Server-Side Row Model) ·
+Jest + React Testing Library · ESLint 9 (flat config, React Hooks) ·
+`openapi-fetch`.
 
 ## Folder structure (`src/`)
 
@@ -15,7 +16,7 @@ ESLint 9 (flat config, React Hooks) · `openapi-fetch`.
 | `routes/<Name>/` | one folder per top-level route; page + its own `components/`, `queries`, `schema`. `routes/index.tsx` is the route table |
 | `components/base/` | generic reusable UI primitives (Radix-based) — no feature logic; import via the barrel |
 | `components/layout/` | app shell (nav + `<Outlet/>`) |
-| `api/` | typed API client: `schema.ts` (generated), `client.ts` (openapi-fetch), `queryClient.ts`, hooks |
+| `api/` | typed API client: `schema.ts` (generated), `client.ts` (openapi-fetch), `queryClient.ts`, `employees.ts` (shared enum constants), hooks |
 | `lib/` | small helpers (e.g. `cn`) |
 
 Root: `index.html` (Vite entry → `src/main.tsx`), `vite.config.ts`,
@@ -33,6 +34,9 @@ Root: `index.html` (Vite entry → `src/main.tsx`), `vite.config.ts`,
 - **Server state = TanStack Query.** One `QueryClient` (`api/queryClient.ts`)
   mounted in `main.tsx`; query/mutation hooks live next to the feature that uses
   them. New data fetching should go through TanStack Query.
+- **AG Grid** uses the Enterprise build (Server-Side Row Model on Insights).
+  Without a license key it works but shows an evaluation watermark; set
+  `VITE_AG_GRID_LICENSE_KEY` in `.env` to remove it.
 - **Tailwind** runs through Vite's native `postcss.config.js` (no build
   override). Config files are ESM; palette lives in `tailwind.config.js`.
 - **Tests are Jest** (per the brief, not Vitest): `babel-jest` + jsdom, config in

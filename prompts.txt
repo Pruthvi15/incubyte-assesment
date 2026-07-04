@@ -97,3 +97,11 @@ Based on the APIs generated, do the following:
 - use tanstack to cache queries and invalidate them once they update or create new employees.
 --------------------------------------------------------------------------------------------------------
 
+In the Insights page, do the following:
+- add a toolbar where user can select groupby and the filters.
+- Show a bar chart for the total salary. show line charts for min, avg and max salaries.
+- in the table hide the column menus, show the groups in the table format.
+- user can expand to see people in the group by calling the list api.
+- use ag grid's server side grouping functionality
+
+---------------------------------------------------------------------------------------------------------

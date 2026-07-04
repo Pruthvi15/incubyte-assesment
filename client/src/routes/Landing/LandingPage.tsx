@@ -35,11 +35,11 @@ export function LandingPage() {
       <section className="grid gap-4 md:grid-cols-2">
         <Card
           title="Salaries"
-          description="Create, modify and delete salary records. Search & filter across 10K+ employees."
+          description="Create, modify and delete salary records. Search & filter across employees."
         />
         <Card
           title="Insights"
-          description="Slice and dice compensation data with charts (Recharts) and a data grid (AG Grid)."
+          description="Slice and dice compensation data with charts data grid"
         />
       </section>
     </div>

@@ -1,42 +1,19 @@
 import { z } from 'zod';
-import type { components } from '../../api/schema';
+import {
+  DEPARTMENTS,
+  COUNTRIES,
+  type Department,
+  type Country,
+} from '../../api/employees';
 
-type Department = components['schemas']['Department'];
-type Country = components['schemas']['Country'];
-
-/**
- * Enum option lists, single-sourced for both the zod schemas and the `Select`
- * dropdowns. `satisfies` pins them to the OpenAPI-generated unions, so if the
- * server spec changes the enum, this file fails to compile until updated.
- */
-export const DEPARTMENTS = [
-  'finance',
-  'engineering',
-  'hr',
-  'it',
-  'marketing',
-  'sales',
-] as const satisfies readonly Department[];
-
-export const COUNTRIES = [
-  'india',
-  'us',
-  'canada',
-  'singapore',
-  'australia',
-] as const satisfies readonly Country[];
-
-const titleCase = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-
-export const DEPARTMENT_OPTIONS = DEPARTMENTS.map((value) => ({
-  value,
-  label: value === 'hr' || value === 'it' ? value.toUpperCase() : titleCase(value),
-}));
-
-export const COUNTRY_OPTIONS = COUNTRIES.map((value) => ({
-  value,
-  label: value === 'us' ? 'US' : titleCase(value),
-}));
+// Enum option lists live in the shared employee module; re-export so this
+// feature's components can keep importing them from the local schema barrel.
+export {
+  DEPARTMENTS,
+  COUNTRIES,
+  DEPARTMENT_OPTIONS,
+  COUNTRY_OPTIONS,
+} from '../../api/employees';
 
 /** A required, trimmed free-text field (mirrors the spec's 1–255 char bounds). */
 const requiredText = z
