@@ -1,0 +1,12 @@
+Requirements:
+- An Employee management system to store salary details and help center for questions.
+- HRs can login to create/modify/delete salaries pertaining to each employee.
+- HRs should have two sections, one where they can update details pertaining to salaries and one where they can slice and dice data to get insights to answer questions on how the org pays it's employees.
+- Since there are 10K employees, we will need a search and filter mechanism to help HRs to navigate easier
+
+Out of scope:
+- Authentication, since i will focus more on the functionality and think about security later. Also each company might have different types of authentication
+- RBAC, since for now only HR manager can access the salary page
+- Audit logs, might be nice to have in future
+- Localization, although the employees are spread across the world, only HR manager uses it for now.
+- Rate limiting, XSRF, XSS and other safety mechanisms.
