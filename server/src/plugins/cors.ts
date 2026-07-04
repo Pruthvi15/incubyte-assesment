@@ -7,7 +7,7 @@ import { env } from '../config/env.js';
 /**
  * Enables CORS so the React client (served from a different port in dev) can
  * call the API from the browser. `CORS_ORIGIN` can be a comma-separated list;
- * when unset it allows all origins (fine for local dev / this boilerplate).
+ * when unset it allows all origins (fine for local dev).
  */
 export default fp(
   async (fastify: FastifyInstance) => {

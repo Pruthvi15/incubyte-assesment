@@ -3,7 +3,7 @@ import { Button, Card } from '../../components/base';
 import { ApiStatus } from '../../components/ApiStatus';
 
 /**
- * Landing page — entry point for the HR user. Boilerplate content only.
+ * Landing page — entry point for the HR user.
  */
 export function LandingPage() {
   return (

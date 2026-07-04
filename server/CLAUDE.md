@@ -1,7 +1,6 @@
 # EMS Server — `CLAUDE.md`
 
 Fastify API for the Employee Management System, built on a spec-first
-boilerplate (OpenAPI is the source of truth for routes, validation and docs).
 
 **Stack:** Node 24 (ESM) · TypeScript (strict) · Fastify 5 · OpenAPI via
 `fastify-openapi-glue` · Swagger UI · `@fastify/autoload` · Prisma 6 + SQLite ·

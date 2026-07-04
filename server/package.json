@@ -1,7 +1,7 @@
 {
   "name": "ems-server",
   "version": "0.1.0",
-  "description": "Employee Management System — Fastify + OpenAPI + Prisma service (boilerplate)",
+  "description": "Employee Management System — Fastify + OpenAPI + Prisma service",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

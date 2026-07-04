@@ -1,6 +1,6 @@
 /**
  * Tiny classname joiner: filters out falsy values and joins with spaces.
- * Keeps base components dependency-free (no clsx needed for this boilerplate).
+ * Keeps base components dependency-free
  *
  * @example cn('px-4', isActive && 'bg-primary-500', undefined) // "px-4 bg-primary-500"
  */
