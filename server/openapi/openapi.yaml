@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: Employee Management System API
+  description: >-
+    HTTP API for the Employee Management System (salary details + help center).
+    This is boilerplate — only a health endpoint is defined for now. Business
+    endpoints (employees, salaries, insights) will be added later.
+  version: 0.1.0
+
+servers:
+  - url: /
+    description: Local development server
+
+tags:
+  - name: system
+    description: Operational / health endpoints
+
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags:
+        - system
+      summary: Liveness/readiness probe
+      description: Returns the service status and a database connectivity check.
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - uptime
+        - database
+      properties:
+        status:
+          type: string
+          example: ok
+        uptime:
+          type: number
+          description: Process uptime in seconds
+          example: 12.34
+        database:
+          type: string
+          description: Result of the database connectivity check
+          example: connected

@@ -1,0 +1,36 @@
+-------------------------------------------------------------------------------------------------
+I have the requirements listed in the requirements.txt file.
+I have a server and client folder.
+Use Node24 to create a node service and a react application. Use typescript.
+Do not assume anything, ask before working.
+
+For the service, For now just create the boiler plate. don't include any entities or business logic:
+- Use fastify with openapi glue to have a swagger documentation.
+- Create a client using the openapi spec derived.
+- Add jest as a testing library.
+- Add prisma, sqlite and dotenv packages.
+- The service should be written with OOPs concepts in mind.
+- Use MVC architecture to seperate the controllers, business logic and the database layer.
+- Sepearate out the routes using fastify auto directory.
+- Create a Claude.md file explaining the file structure, what scripts to run.
+
+For Client, just install and create a react app, create a boiler plate with landing page:
+- Create a react app with radix ui.
+- Create a folder structure based on the Routes.
+- Have a separate folder for primitive base components like input, buttons etc.
+- Install tailwind and configure a colourpalette.
+- For insights use recharts and aggrid
+- Install jest for tests.
+- Use vite for build.
+- Create a Claude.md file explaining the file structure and what scripts to run.
+
+
+-------------------------------------------------------------------------------------------------------
+
+Add a readme file at the root level explaining the structure.
+In the service, the types should automatically load for handlers based on the request body, params etc
+
+-----------------------------------------------------------------------------------------------------------
+
+
+

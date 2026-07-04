@@ -10,3 +10,4 @@ Out of scope:
 - Audit logs, might be nice to have in future
 - Localization, although the employees are spread across the world, only HR manager uses it for now.
 - Rate limiting, XSRF, XSS and other safety mechanisms.
+- Will ignore lazyloading, skeleton loading, and other performance optimizations for now. Will focus on functionality first.

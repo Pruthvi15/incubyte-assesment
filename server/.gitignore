@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+
+# Environment
+.env
+
+# Prisma / SQLite
+prisma/*.db
+prisma/*.db-journal
+*.sqlite
+
+# Generated OpenAPI client artifacts
+src/generated/
+
+# Logs
+*.log
+npm-debug.log*

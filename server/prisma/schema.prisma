@@ -1,0 +1,25 @@
+// Prisma schema for the Employee Management System service.
+//
+// NOTE: This is boilerplate only — no business entities are defined yet.
+// Models (e.g. Employee, Salary) will be added in a later iteration.
+// The datasource + generator below are enough for `prisma generate` and to
+// wire the PrismaClient into Fastify.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Entities intentionally left out for the boilerplate.
+// Example placeholder (commented) of what will come later:
+//
+// model Employee {
+//   id        Int      @id @default(autoincrement())
+//   createdAt DateTime @default(now())
+// }
+// ---------------------------------------------------------------------------
