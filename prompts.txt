@@ -88,3 +88,12 @@ Add the below endpoints:
     }
 
 ------------------------------------------------------------------------------------------------
+
+Based on the APIs generated, do the following:
+- Do a infinite scroll pagination with each employee showing up as cards.
+- add a create button and a dialog should popover with a form to input employee details. use zod for validation.
+- each card should have an edit and delete button which shows up the same form as create. the delete should show up a confitmation dialog.
+- the user can search and filter based on the schema. the inputs have to validated. use zod
+- use tanstack to cache queries and invalidate them once they update or create new employees.
+--------------------------------------------------------------------------------------------------------
+

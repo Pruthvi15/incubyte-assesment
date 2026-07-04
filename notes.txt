@@ -76,3 +76,9 @@ there was only once test file created.
 separating out integration and unit tests.
 
 ------------------------------------------------------------------------------------------
+
+cors didn't contain PUT and DELETE methods. added all the allowed methods.
+trim claude.md to not over convolute the file.
+
+----------------------------------------------------------------------------------------------
+

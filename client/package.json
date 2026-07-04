@@ -17,6 +17,7 @@
     "generate:api": "openapi-typescript ../server/openapi/openapi.yaml -o src/api/schema.ts"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.101.2",
     "ag-grid-community": "^36.0.0",
     "ag-grid-react": "^36.0.0",
     "openapi-fetch": "^0.17.0",
@@ -24,7 +25,8 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.18.1",
-    "recharts": "^3.9.2"
+    "recharts": "^3.9.2",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",

@@ -14,6 +14,7 @@ export default fp(
     const origins = env.corsOrigin;
     await fastify.register(fastifyCors, {
       origin: origins.length > 0 ? origins : true,
+      methods: ['GET', 'HEAD', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     });
   },
   { name: 'cors' },

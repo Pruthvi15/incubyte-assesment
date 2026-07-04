@@ -1,10 +1,25 @@
-import { Button, Card, Input } from '../../components/base';
+import { useCallback, useState } from 'react';
+import { Button, Card } from '../../components/base';
+import { EmployeeFormDialog } from './components/EmployeeFormDialog';
+import { EmployeeFilters } from './components/EmployeeFilters';
+import { EmployeeList } from './components/EmployeeList';
+import type { EmployeeFilters as EmployeeFiltersValue } from './schema';
 
 /**
- * Salaries section — where HR creates/modifies/deletes salary records.
- * Boilerplate stub: no real data or business logic yet.
+ * Salaries section — browse employees as an infinite-scrolling grid of cards,
+ * search/filter them, and add new ones. Data is cached by TanStack Query and
+ * invalidated whenever an employee is created.
  */
 export function SalariesPage() {
+  const [filters, setFilters] = useState<EmployeeFiltersValue>({});
+  const [createOpen, setCreateOpen] = useState(false);
+
+  // Stable identity so the filters' effect doesn't refire on every render.
+  const handleFiltersChange = useCallback(
+    (next: EmployeeFiltersValue) => setFilters(next),
+    [],
+  );
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
@@ -14,20 +29,15 @@ export function SalariesPage() {
             Search, filter and manage employee compensation.
           </p>
         </div>
-        <Button>Add salary</Button>
+        <Button onClick={() => setCreateOpen(true)}>Add employee</Button>
+        <EmployeeFormDialog open={createOpen} onOpenChange={setCreateOpen} />
       </div>
 
       <Card>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
-          <div className="flex-1">
-            <Input label="Search employees" placeholder="Name, ID, department…" />
-          </div>
-          <Button variant="secondary">Filter</Button>
-        </div>
-        <p className="mt-6 text-sm text-neutral-400">
-          A searchable, filterable salary table will live here.
-        </p>
+        <EmployeeFilters onChange={handleFiltersChange} />
       </Card>
+
+      <EmployeeList filters={filters} />
     </div>
   );
 }
